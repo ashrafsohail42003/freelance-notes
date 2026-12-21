@@ -258,7 +258,7 @@ function run(a,open){
   if(miss){err.textContent='في خانات ضرورية فاضية، علّمتها بالأحمر.';err.hidden=false;$('.er',f).focus();return}
   err.hidden=true;var t=prompt(a),og=$('.og',f.parentNode),sync=true;
   copyText(t,function(ok){
-    if(ok){toast(open?'انتسخ النص. الصقه في ChatGPT وابعته.':'انتسخ النص.');og.hidden=false;if(open&&sync){try{window.open('https://chatgpt.com/','_blank')}catch(e){}}}
+    if(ok){toast(open?'انتسخ النص. الصقه في ChatGPT وابعته.':'انتسخ النص.');og.hidden=false;if(open&&sync){try{if(NB&&NB.open)NB.open('https://chatgpt.com/');else window.open('https://chatgpt.com/','_blank')}catch(e){}}}
     else{err.textContent='ما زبط النسخ التلقائي. افتح «شوف النص» تحت، وانسخه بإيدك.';err.hidden=false;var d=$('.pvw',f.parentNode);d.open=true}
   });sync=false;
 }
