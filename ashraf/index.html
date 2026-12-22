@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>عرض أشرف</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;background:#0f1f3d;color:#fff;font:600 20px/1.6 "Segoe UI",Tahoma,Arial,sans-serif;text-align:center;padding:20px;box-sizing:border-box}
+h1{margin:0;font-size:44px}#t{width:min(420px,80vw);height:14px;border-radius:7px;background:rgba(255,255,255,.18);overflow:hidden}#t i{display:block;height:100%;width:0;background:#ef5f27;transition:width .2s}
+form{display:none;gap:12px;justify-items:center}input{font:inherit;padding:12px 16px;border-radius:10px;border:0;width:min(340px,76vw);direction:ltr;text-align:center}button{font:inherit;min-height:48px;padding:0 30px;border:0;border-radius:10px;background:#c94613;color:#fff;cursor:pointer}p{margin:0}
+</style></head><body>
+<h1>عرض أشرف</h1><p id="m">جاري التحميل</p><div id="t"><i></i></div>
+<form id="f"><input id="k" aria-label="رمز العرض" placeholder="رمز العرض" autocomplete="off"><button>افتح العرض</button></form><button id="r" hidden>حاول مرة ثانية</button>
+<script>
+(async()=>{
+const $=i=>document.getElementById(i),say=x=>$('m').textContent=x;let data;
+const store={get(){try{return localStorage.getItem('ashraf-show')}catch{return null}},set(v){try{localStorage.setItem('ashraf-show',v)}catch{}}};
+const h=decodeURIComponent(location.hash.slice(1)).trim();let key=/^ashraf-/.test(h)?h:store.get();
+$('r').onclick=()=>location.reload();
+function ask(x){say(x);$('t').style.display='none';$('f').style.display='grid'}
+async function load(){const r=await fetch('show.bin');if(!r.ok)throw 0;const n=+r.headers.get('content-length')||3e6,rd=r.body.getReader(),a=[];let g=0;for(;;){const{done,value}=await rd.read();if(done)break;a.push(value);g+=value.length;const p=Math.min(100,g/n*100|0);$('t').firstChild.style.width=p+'%';say('جاري التحميل '+p+'%')}return new Uint8Array(await new Blob(a).arrayBuffer())}
+async function open(k){const e=new TextEncoder,b=await crypto.subtle.importKey('raw',e.encode(k),'PBKDF2',false,['deriveKey']);
+ const d=await crypto.subtle.deriveKey({name:'PBKDF2',salt:data.slice(0,16),iterations:200000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt']);
+ const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(16,28)},d,data.slice(28));
+ const t=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ store.set(k);window.__html=t;document.open();document.write(t);document.close()}
+if(!self.DecompressionStream||!self.crypto?.subtle){say('المتصفح قديم. حدّثه أو افتح الرابط بمتصفح كروم.');$('t').style.display='none';return}
+$('f').onsubmit=async e=>{e.preventDefault();const k=$('k').value.trim();try{data||(data=await load());await open(/^ashraf-/.test(k)?k:'ashraf-'+k)}catch{ask('الرمز مش صحيح، جرّب مرة ثانية.')}};
+if(!key){ask('اكتب رمز العرض، أو افتح الرابط الكامل اللي وصلك.');return}
+try{data=await load()}catch{say('النت قطع. حاول مرة ثانية.');$('t').style.display='none';$('r').hidden=false;return}
+try{await open(key)}catch{ask('الرمز مش صحيح. اكتبه هون.')}
+})();
+</script></body></html>
