@@ -1,6 +1,13 @@
-// Network first, saved copy when offline
-var C='v3',F=['./','app.html','manifest.webmanifest','icon-192.png','fonts/plex-arabic-400.woff2','fonts/plex-latin-400.woff2','fonts/plex-arabic-600.woff2','fonts/plex-latin-600.woff2'];
-self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}))});
-self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.map(function(x){return x===C?0:caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
-self.addEventListener('fetch',function(e){var u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||/\.apk$/.test(u.pathname))return;
-e.respondWith(fetch(e.request).then(function(r){if(r.ok){var k=r.clone();caches.open(C).then(function(c){c.put(e.request,k)})}return r}).catch(function(){return caches.match(e.request,{ignoreSearch:true})}))});
+// The whole app is kept on the device. Raise V with every change.
+const P='fn-',V=P+'4.0',F=['app.html','app.css?v=4','app.js?v=4','data.js?v=4','manifest.webmanifest','icon-192.png','privacy.html','fonts/plex-arabic-400.woff2','fonts/plex-latin-400.woff2','fonts/plex-arabic-600.woff2','fonts/plex-latin-600.woff2'];
+const fill=async()=>{const c=await caches.open(V);await Promise.all(F.map(async f=>{if(!await c.match(f)){const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw Error(f);await c.put(f,r);}}));};
+self.addEventListener('install',e=>e.waitUntil(fill().then(()=>self.skipWaiting())));
+// other apps share this address: only this app's own old copies are removed (v1, v2, v3 are its earlier names)
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&(x.startsWith(P)||/^v\d+$/.test(x))).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+  const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||/\/siyam(\/|$)|\.apk$/.test(u.pathname))return;
+  const app=/\/app\.html$/.test(u.pathname),net=/\/(index\.html)?$/.test(u.pathname);
+  if(net)return e.respondWith(fetch(e.request).catch(()=>caches.open(V).then(c=>c.match('app.html'))));
+  e.respondWith(caches.open(V).then(c=>c.match(app?'app.html':e.request,{ignoreSearch:app})).then(r=>r||fetch(e.request)));
+  if(app)e.waitUntil(fill().catch(()=>{}));
+});
