@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كتاب الصيام</title>
+<meta name="description" content="كتاب الصيام، سهيل أحمد رمضان الكحلوت. قراءة وبحث ومشاركة الأحاديث، وبدون إنترنت.">
+<meta name="theme-color" content="#0E4B43">
+<meta property="og:title" content="كتاب الصيام">
+<meta property="og:description" content="سهيل أحمد رمضان الكحلوت">
+<meta property="og:type" content="book">
+<meta property="og:locale" content="ar">
+<meta property="og:image" content="https://ashrafsohail42003.github.io/freelance-notes/siyam/og.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="كتاب الصيام">
+<link rel="preload" href="f/a400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/a700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <a href="#fihris">الفهرس</a>
+  <a href="#bahth">البحث</a>
+  <a href="#mahfuz">المحفوظات</a>
+  <button type="button" id="fontBtn" aria-expanded="false" aria-controls="disp">الخط</button>
+</header>
+<div id="disp" hidden>
+  <div class="row"><button type="button" id="fm">تصغير</button><span id="fs" aria-live="polite"></span><button type="button" id="fp">تكبير</button></div>
+  <div class="row"><button type="button" id="day">ورق نهاري</button><button type="button" id="night">ورق ليلي</button></div>
+</div>
+<main id="page" tabindex="-1"></main>
+<div id="share" role="dialog" aria-modal="true" aria-labelledby="shT" hidden>
+  <div class="box">
+    <h2 id="shT">مشاركة الحديث كصورة</h2>
+    <div id="prev"></div>
+    <p id="cnt" aria-live="polite"></p>
+    <div class="row opt" id="oS"><button type="button" data-s="paper">ورقي</button><button type="button" data-s="green">أخضر</button></div>
+    <div class="row opt" id="oZ"><button type="button" data-z="post">للمنشورات</button><button type="button" data-z="story">للحالات</button></div>
+    <div class="row"><button type="button" class="go" id="send">إرسال</button><button type="button" id="down">تنزيل الصورة</button></div>
+    <button type="button" class="x" id="cls">إغلاق</button>
+  </div>
+</div>
+<div id="msg" role="status" aria-live="polite"></div>
+<noscript>يلزم تفعيل JavaScript في المتصفح لعرض الكتاب.</noscript>
+<script src="book.js"></script>
+<script src="card.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
