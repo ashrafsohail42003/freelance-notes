@@ -328,3 +328,93 @@ dialog{border:0;color:var(--ink);background:var(--sf);margin:auto auto 0;width:1
 
 .nw{white-space:nowrap}
 .no1:focus,.in:focus,.f1 input:focus,.f1 textarea:focus{outline:0;border-color:var(--blue)}
+
+/* A quieter workbench palette: content stays in focus, while state colors stay distinct. */
+:root,.ms{
+ --sky:#dcece6;--sky2:#e8f1ed;--bg:#f6f5f0;--sf:#fffefa;--ink:#1d302f;--navy:#203c39;
+ --blue:#17685d;--on:#fffefa;--mut:#5e706d;--line:#e1e5df;--line2:#b8c8c0;
+ --ok:#28724f;--okb:#edf5ed;--okl:#bad2bf;--no:#a84137;--nob:#fbefec;--nol:#e5c1bb;
+ --am:#76531b;--amb:#f8f1df;--aml:#e5d5ad;--num:#e1ece6;--numt:#24473e;
+ --head:#173f3a;--ht:#fffefa;--hd:#d5e6de;--sh:0 2px 8px rgba(27,58,51,.06);
+ --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;
+ --radius-control:8px;--radius-surface:10px;--radius-icon:9px;
+ --text-body:16px;--text-caption:14px;--text-section:18px;--line-body:1.8;--line-heading:1.45
+}
+:root[data-m=night]{
+ --sky:#27473f;--sky2:#203a34;--bg:#121c19;--sf:#1a2823;--ink:#e6eee8;--navy:#d2e3d8;
+ --blue:#8dc8ad;--on:#12201a;--mut:#a7b8ad;--line:#2a3a33;--line2:#43584d;
+ --ok:#8cc9a1;--okb:#20372a;--okl:#405e49;--no:#efaaa0;--nob:#3a2522;--nol:#68403a;
+ --am:#e4c47f;--amb:#362e1b;--aml:#5e4d2e;--num:#28483d;--numt:#dfede2;
+ --head:#172a24;--ht:#e7f0e9;--hd:#b9cbbf;--sh:0 2px 8px rgba(0,0,0,.2)
+}
+html{scroll-behavior:smooth}
+body{font-size:var(--text-body);line-height:var(--line-body)}
+.w{max-width:780px}
+#bar{background:color-mix(in srgb,var(--sf) 96%,var(--bg));backdrop-filter:blur(12px)}
+#bar>div{max-width:812px}
+#nav{background:var(--sf)}
+#nav a{transition:background-color .16s ease,color .16s ease}
+#nav a[aria-current]{background:var(--sky2)}
+#nav a[aria-current] span{background:transparent}
+.hd{background:var(--head);padding:calc(26px + env(safe-area-inset-top)) 0 42px}
+.hd .w{align-items:center;gap:18px}
+.hd h1{max-width:18ch;font-size:clamp(25px,5vw,32px);letter-spacing:-.025em}
+.hd p{font-size:14.5px}
+.hd .ib{background:transparent;color:var(--ht)}
+.nx1{margin-top:-18px;border:1px solid var(--line);border-radius:var(--radius-control);box-shadow:none;padding:var(--space-4)}
+.nx1 strong{font-size:19px}
+.bt{border-radius:var(--radius-control);font-size:var(--text-body);padding:8px var(--space-4);transition:background-color .16s ease,transform .16s ease}
+.bt:active{transform:translateY(1px);filter:none}
+.bt.s{background:var(--sky2)}
+.pg{height:5px;border-radius:2px}
+h2.t{margin-top:var(--space-6);margin-bottom:var(--space-2);font-size:var(--text-section)}
+.ls{background:var(--sf);border-block:1px solid var(--line)}
+.r{min-height:72px;gap:var(--space-3);border-top-color:var(--line)}
+.r small{font-size:var(--text-caption)}
+.r:active{background:var(--sky2)}
+.sq{border-radius:var(--radius-icon)}
+.bd{border-radius:9px}
+.bd.x{border-radius:12px}
+.ch1{padding:10px 0 20px}
+.ch1 h2{letter-spacing:-.02em}
+.tb{background:color-mix(in srgb,var(--sf) 96%,var(--bg));backdrop-filter:blur(12px)}
+.tb button{min-height:54px}
+.st1{border-radius:9px}
+.cp1{border-radius:var(--radius-control)}
+.cp1[aria-pressed=true],.cp1[aria-current]{background:var(--navy);border-color:var(--navy)}
+.lh h2{letter-spacing:-.02em;line-height:var(--line-heading)}
+.lh p{border-inline-start-color:var(--blue)}
+.ht1{border-radius:8px}
+.op{border-radius:9px}
+.fc1{border-radius:10px}
+.du{border-radius:var(--radius-surface);box-shadow:none;border:1px solid var(--line);padding:var(--space-5)}
+.nb{margin-top:18px}
+.bt.o{border-width:1px}
+.ib{transition:background-color .16s ease,color .16s ease}
+#ft{background:color-mix(in srgb,var(--sf) 96%,var(--bg));backdrop-filter:blur(12px)}
+dialog{border-radius:14px 14px 0 0}
+.no1,.f1 input,.f1 textarea,.in,#bar .q{border-radius:8px}
+input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 35%,transparent);outline-offset:1px}
+.fl{animation-duration:1.2s}
+@media(min-width:960px){
+ body{padding-right:264px}
+ #nav{width:264px;padding-inline:20px}
+ #nav .brand{padding-bottom:24px}
+ #nav a{border-radius:8px}
+ .ls,.wk,.fc,.nb,.sb{border-radius:8px}
+ .sb{border-radius:0}
+ .nx1{margin-top:-18px}
+}
+@media(max-width:420px){
+ body{font-size:15.5px}
+ .hd{padding-bottom:34px}
+ .hd .w{gap:8px}
+ .hd h1{font-size:24px}
+ .nx1{padding:15px}
+ .r{gap:10px;padding-inline:13px}
+ .bd{width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ #nav a,.bt,.ib{transition:none}
+}

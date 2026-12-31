@@ -1,5 +1,5 @@
 // The whole app is kept on the device. Raise V with every change.
-const P='fn-',V=P+'4.0',F=['app.html','app.css?v=4','app.js?v=4','data.js?v=4','manifest.webmanifest','icon-192.png','privacy.html','fonts/plex-arabic-400.woff2','fonts/plex-latin-400.woff2','fonts/plex-arabic-600.woff2','fonts/plex-latin-600.woff2'];
+const P='fn-',V=P+'5.0',F=['app.html','app.css?v=5','app.js?v=4','data.js?v=4','manifest.webmanifest','icon-192.png','privacy.html','fonts/plex-arabic-400.woff2','fonts/plex-latin-400.woff2','fonts/plex-arabic-600.woff2','fonts/plex-latin-600.woff2'];
 const fill=async()=>{const c=await caches.open(V);await Promise.all(F.map(async f=>{if(!await c.match(f)){const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw Error(f);await c.put(f,r);}}));};
 self.addEventListener('install',e=>e.waitUntil(fill().then(()=>self.skipWaiting())));
 // other apps share this address: only this app's own old copies are removed (v1, v2, v3 are its earlier names)
