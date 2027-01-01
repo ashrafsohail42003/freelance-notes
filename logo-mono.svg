@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>ملخص لقاءات مرحلة العمل الحر</title>
-  <path d="M17 7h20l12 12v34a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4Z" fill="none" stroke="#0b3a53" stroke-linejoin="round" stroke-width="3"/>
-  <path d="M37 8v8a3 3 0 0 0 3 3h8M20 27h15M20 34h17M20 41h12" fill="none" stroke="#0b3a53" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
-  <path d="M40 29h7v19l-3.5-2.8L40 48Z" fill="#0b3a53"/>
+  <path d="M17 7h20l12 12v34a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4Z" fill="none" stroke="#173f3a" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M37 8v8a3 3 0 0 0 3 3h8M20 27h15M20 34h17M20 41h12" fill="none" stroke="#173f3a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+  <path d="M40 29h7v19l-3.5-2.8L40 48Z" fill="#173f3a"/>
 </svg>
