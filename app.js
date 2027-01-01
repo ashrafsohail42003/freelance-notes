@@ -3,10 +3,11 @@
 const D=window.FN,NB=window.Native,$=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const page=$('#page'),bar=$('#bar'),ft=$('#ft'),dlg=$('#dlg'),root=document.documentElement;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ic=(n,w=22,k=2)=>`<svg class="i" aria-hidden="true" width="${w}" height="${w}" stroke-width="${k}"><use href="#i-${n}"/></svg>`;
-const MS=`<span class="mm s" data-mk="s" role="button" tabindex="0" aria-label="من المصدر">${ic('book-open-check',13,2.4)}</span>`;
-const MT=n=>`<span class="mm t" data-mk="t" data-tn="${n}" role="button" tabindex="0" aria-label="من كلام المدرّبة">${ic('mic',13,2.4)}</span>`;
-const ux=s=>s.replace(/([^\s<>{}]+)((?:\{\{(?:S|T[^}]+)\}\})+)/g,'<span class="nw">$1$2</span>').replace(/\{\{([\w-]+) (\d+) ([\d.]+)\}\}/g,(m,n,w,k)=>ic(n,w,k)).replace(/\{\{S\}\}/g,MS).replace(/\{\{T([^}]+)\}\}/g,(m,n)=>MT(n));
+const ICON_SIZES=[14,16,20,24,32,48],iconSize=w=>ICON_SIZES.find(s=>s>=w)||48;
+const ic=(n,w=20)=>{w=iconSize(w);return`<svg class="i i-${w}" aria-hidden="true" width="${w}" height="${w}"><use href="#i-${n}"/></svg>`;};
+const MS=`<span class="mm s" data-mk="s" role="button" tabindex="0" aria-label="من المصدر">${ic('book-open-check',13)}</span>`;
+const MT=n=>`<span class="mm t" data-mk="t" data-tn="${n}" role="button" tabindex="0" aria-label="من كلام المدرّبة">${ic('mic',13)}</span>`;
+const ux=s=>s.replace(/([^\s<>{}]+)((?:\{\{(?:S|T[^}]+)\}\})+)/g,'<span class="nw">$1$2</span>').replace(/\{\{([\w-]+) (\d+) ([\d.]+)\}\}/g,(m,n,w)=>ic(n,+w)).replace(/\{\{S\}\}/g,MS).replace(/\{\{T([^}]+)\}\}/g,(m,n)=>MT(n));
 const plain=s=>{const t=document.createElement('template');t.innerHTML=s.replace(/\{\{[^}]*\}\}/g,'');return t.content.textContent.replace(/\s+/g,' ').trim();};
 
 /* ---------- what the learner keeps (same key as before, so nobody loses progress) */
@@ -33,7 +34,7 @@ const mine=()=>[...new Set([...st.pick,...started()])];
 const nextIn=c=>CL[c].find(l=>!isD(l));
 const cont=()=>{const l=st.last&&D.L[st.last]?st.last:'';if(l&&!isD(l))return l;if(l&&nextIn(D.L[l].c))return nextIn(D.L[l].c);for(const c of mine())if(nextIn(c))return nextIn(c);return'';};
 const badge=(c,x='')=>{const o=D.C[c];return`<span class="bd ${x}" style="background:${o.col}" aria-hidden="true">${o.l||ic(o.ic,x?30:22)}</span>`;};
-const ring=(n,t,txt)=>{const p=t?n/t:0,r=18;return`<span class="rg${p===1?' f':''}"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="${r}"/>${n?`<circle class="v" cx="21" cy="21" r="${r}" stroke-dasharray="${p*113.1} 113.1"/>`:''}</svg>${txt!==undefined?txt:p===1?ic('check',18,2.8):Math.round(p*100)+'%'}</span>`;};
+const ring=(n,t,txt)=>{const p=t?n/t:0,r=18;return`<span class="rg${p===1?' f':''}"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="${r}"/>${n?`<circle class="v" cx="21" cy="21" r="${r}" stroke-dasharray="${p*113.1} 113.1"/>`:''}</svg>${txt!==undefined?txt:p===1?ic('check',18):Math.round(p*100)+'%'}</span>`;};
 const pg=(n,t,g='')=>`<div class="pg ${n===t?'g':g}"><i style="width:${t?100*n/t:0}%"></i></div>`;
 
 /* ---------- moving around */
@@ -65,10 +66,10 @@ const sq=n=>`<span class="sq">${ic(n)}</span>`;
 const cRow=c=>{const n=dn(c),t=CL[c].length;return row('p-'+c,badge(c),`<bdi>${D.C[c].n}</bdi>`,n?`خلصت ${n} من ${t}`:`${nL(t)}، ${dur(mins(CL[c]))}`,ring(n,t));};
 
 /* ---------- views */
-const LEG=()=>`<div class="leg"><span>${MS}من المصدر الرسمي للمنصة، أو مصدر موثوق</span><span>${MT('د. إسراء سهمود')}من كلام المدرّبة باللقاءات</span></div><p class="nl">النقاط بدون إشارة: شرح أو مثال للتوضيح.</p>`;
+const LEG=()=>`<div class="leg"><span>${MS}من المصدر الرسمي للمنصة، أو مصدر موثوق</span><span>${MT('د. إسراء سهمود')}من كلام المدرّبة باللقاءات · برمجة وتطوير: أشرف سهيل الكحلوت</span></div><p class="nl">النقاط بدون إشارة: شرح أو مثال للتوضيح.</p>`;
 function week(){
   const n=new Date(),sat=-((n.getDay()+1)%7),names=['س','ح','ن','ث','ر','خ','ج'],full=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
-  return`<div class="wk">${names.map((x,i)=>{const o=sat+i,d=st.days[day(o)]||{},l=d.l||0,on=l>=goal();return`<div class="${on?'on':l||d.q?'hf':''}${o===0?' td':''}" aria-label="${full[i]}: ${l?nL(l):'بدون دروس'}"><i>${on?ic('check',17,3):l||''}</i>${x}</div>`;}).join('')}</div>`;
+  return`<div class="wk">${names.map((x,i)=>{const o=sat+i,d=st.days[day(o)]||{},l=d.l||0,on=l>=goal();return`<div class="${on?'on':l||d.q?'hf':''}${o===0?' td':''}" aria-label="${full[i]}: ${l?nL(l):'بدون دروس'}"><i>${on?ic('check',17):l||''}</i>${x}</div>`;}).join('')}</div>`;
 }
 const V={
   home(){
@@ -77,7 +78,7 @@ const V={
     if(!any)h=`<div class="nx1"><strong>على أي منصة بدّك تشتغل؟</strong><small>اختار منصة أو أكثر، وبنجهّزلك دروسك.</small><div class="cs wr">${PLAT.map(c=>`<button class="cp1" data-pick="${c}" aria-pressed="${st.pick.includes(c)}"><bdi>${D.C[c].n}</bdi></button>`).join('')}</div><button class="bt" data-start disabled>ابدأ</button></div>`;
     else if(l){const L=D.L[l],c=L.c,n=dn(c),t=CL[c].length;h=`<div class="nx1"><div class="k">${badge(c)}<div><small>${st.last===l?'كمّل من حيث وقفت':n?'الدرس التالي':'ابدأ من هون'} · <bdi>${D.C[c].n}</bdi></small><strong>${L.t}</strong></div></div>${n?pg(n,t):''}<a class="bt" href="#${l}">${ic('play',19)}${st.last===l?'كمّل الدرس':'افتح الدرس'} · ${L.tm}</a></div>`;}
     else h=`<div class="nx1"><strong>خلصت كل دروس دوراتك</strong><small>راجع اللي تعلمته، أو ضيف دورة جديدة.</small><a class="bt" href="#courses">شوف الدورات</a></div>`;
-    page.innerHTML=`<div class="hd"><div class="w"><div><h1>ملخص لقاءات مرحلة العمل الحر</h1><p>المدرّبة: د. إسراء سهمود</p><p>جمع الملخص: آلاء سعد</p></div>${find}</div></div><div class="w">${h}
+    page.innerHTML=`<div class="hd"><div class="w"><div><h1>ملخص لقاءات مرحلة العمل الحر</h1><p>المدرّبة: د. إسراء سهمود</p><p>جمع الملخص: آلاء سعد</p><p>برمجة وتطوير: أشرف سهيل الكحلوت</p></div>${find}</div></div><div class="w">${h}
     ${any?`<h2 class="t">هالأسبوع<small>${t>=goal()?'خلصت هدف اليوم':`هدف اليوم: ${nL(goal())}${t?`، خلصت ${t}`:''}`}</small></h2>${week()}
     <h2 class="t">مراجعة اليوم</h2><div class="ls">${row('rev',sq('repeat'),q.length&&!fresh?rdy(q.length)+' للمراجعة':'خمس أسئلة سريعة',fresh?'من الدروس اللي بدأت فيها، وبترجعلك الأسئلة على فترات عشان تثبت':'اختيار من متعدد، والتوضيح بيطلع فورًا')}</div>
     <h2 class="t">دوراتي<a href="#courses">كل الدورات</a></h2><div class="ls">${m.map(cRow).join('')}</div>`
@@ -119,7 +120,7 @@ const V={
     <div class="ls" style="border-top:0"><button class="r" data-mypick>${sq('list-checks')}<div><b>منصاتي</b><small>${st.pick.length?st.pick.map(x=>`<bdi>${D.C[x].n}</bdi>`).join('، '):'لسا ما اخترت'}</small></div>${ic('chevron-left',20)}</button></div>
     <h2 class="t">بياناتي</h2><div class="ls"><button class="r" data-exp>${sq('download')}<div><b>نسخة احتياطية</b><small>ملف فيه تقدّمك ومحفوظاتك وملاحظاتك</small></div></button><button class="r" data-imp>${sq('upload')}<div><b>استرجاع نسخة</b><small>من ملف حفظته قبل</small></div></button><button class="r" data-reset>${sq('rotate-ccw')}<div><b>ابدأ من جديد</b><small>بيمسح تقدّمك ومحفوظاتك من هالجهاز</small></div></button></div><input type="file" id="imp" accept="application/json,.json" hidden>
     <h2 class="t">التطبيق</h2><div class="ls">${inst()}<button class="r" data-app>${sq('share-2')}<div><b>شارك التطبيق</b></div></button><a class="r" href="privacy.html">${sq('shield-check')}<div><b>سياسة الخصوصية</b><small>التطبيق ما بيجمع أي بيانات عنك</small></div></a></div>
-    <p class="nl">المدرّبة: د. إسراء سهمود. جمع الملخص: آلاء سعد.<br>آخر تحقق من المصادر: 21/12/2026. التطبيق لا يتبع لأي منصة من المنصات المذكورة فيه.<br>الإصدار 4.0</p>`);
+    <p class="nl">المدرّبة: د. إسراء سهمود. جمع الملخص: آلاء سعد. برمجة وتطوير: أشرف سهيل الكحلوت.<br>آخر تحقق من المصادر: 21/12/2026. التطبيق لا يتبع لأي منصة من المنصات المذكورة فيه.<br>الإصدار 4.0</p>`);
   },
   calc(){
     top('حاسبة العمولة');
@@ -134,10 +135,10 @@ const V={
     top('محفوظاتي');const P=Object.keys(st.saved),F=Object.keys(st.fav).filter(l=>D.L[l]),N=Object.keys(st.notes).filter(l=>D.L[l]);
     const B={pt:P.map(i=>{const s=st.saved[i],l=i.split('~')[0];return`<div class="r"><div><a href="#${i}"><b style="font-weight:400;line-height:1.8">${esc(s.t)}</b><small>${D.L[l]?`<bdi>${D.C[D.L[l].c].n}</bdi> · ${D.L[l].t}`:D.R[l]?D.R[l].t:''}</small></a></div><button class="ib" data-uns="${i}" aria-label="احذف من المحفوظات">${ic('trash-2',20)}</button></div>`;}),ls:F.map(l=>row(l,badge(D.L[l].c),D.L[l].t,`<bdi>${D.C[D.L[l].c].n}</bdi> · ${D.L[l].tm}`)),nt:N.map(l=>`<a class="r" href="#${l}"><div><small><bdi>${D.C[D.L[l].c].n}</bdi> · ${D.L[l].t}</small><b style="font-weight:400;white-space:pre-line;line-height:1.8">${esc(st.notes[l])}</b></div></a>`)};
     const E={pt:'اضغط على أي نقطة جوّا الدرس، واختار «احفظ النقطة».',ls:'افتح أي درس واضغط على إشارة الحفظ فوق.',nt:'بآخر كل درس في مكان تكتب فيه ملاحظتك.'};
-    set(`<div class="cs wr" role="group"><button class="cp1" data-sv="pt" aria-pressed="${k==='pt'}">نقاط ${P.length||''}</button><button class="cp1" data-sv="ls" aria-pressed="${k==='ls'}">دروس ${F.length||''}</button><button class="cp1" data-sv="nt" aria-pressed="${k==='nt'}">ملاحظات ${N.length||''}</button></div>${B[k].length?`<div class="ls" style="margin-top:12px">${B[k].join('')}</div>`:`<div class="em">${ic(k==='nt'?'pen-line':'bookmark',44,1.6)}<p>${E[k]}</p></div>`}`);
+    set(`<div class="cs wr" role="group"><button class="cp1" data-sv="pt" aria-pressed="${k==='pt'}">نقاط ${P.length||''}</button><button class="cp1" data-sv="ls" aria-pressed="${k==='ls'}">دروس ${F.length||''}</button><button class="cp1" data-sv="nt" aria-pressed="${k==='nt'}">ملاحظات ${N.length||''}</button></div>${B[k].length?`<div class="ls" style="margin-top:12px">${B[k].join('')}</div>`:`<div class="em">${ic(k==='nt'?'pen-line':'bookmark',44)}<p>${E[k]}</p></div>`}`);
   },
   rev(){const q=due();if(!q.length)return V.train();run({k:'rev',t:'مراجعة اليوم',l:q.slice()});},
-  cards(){const g=dueG();if(!g.length){top('المصطلحات');full();return set(`<div class="em">${ic('circle-check-big',48,1.6)}<p>خلصت بطاقات اليوم.</p></div><a class="bt s" href="#gloss">شوف كل المصطلحات</a>`);}run({k:'cards',t:'بطاقات المصطلحات',l:g});},
+  cards(){const g=dueG();if(!g.length){top('المصطلحات');full();return set(`<div class="em">${ic('circle-check-big',48)}<p>خلصت بطاقات اليوم.</p></div><a class="bt s" href="#gloss">شوف كل المصطلحات</a>`);}run({k:'cards',t:'بطاقات المصطلحات',l:g});},
   find(){
     bar.innerHTML=`<div><button class="ib" data-up aria-label="رجوع">${ic('arrow-right',24)}</button><input class="q" id="q" type="search" placeholder="اكتب كلمة، مثل: الهوية" aria-label="بحث" autocomplete="off" spellcheck="false" value="${esc(sq0)}"></div>`;full();
     set(`<div class="cs" role="group" aria-label="نوع النتيجة">${FT.map(([a,b])=>`<button class="cp1" data-ft="${a}" aria-pressed="${ff===a}">${b}</button>`).join('')}</div><div id="res"></div>`);results();if(!sq0)$('#q').focus();
@@ -148,7 +149,7 @@ const FEE=[['مستقل، الخطة الأساسية',20,'l-mostaql-pricing'],[
 const usd=x=>{x=Math.round(x*100)/100;return`<bdi dir="ltr">${x%1?x.toFixed(2):x}$</bdi>`;};
 function sums(){const p=FEE[fee][1]/100,a=parseFloat($('#c1').value),b=parseFloat($('#c2').value),ok=v=>isFinite(v)&&v>0;$('#o1').innerHTML=ok(a)?usd(a*(1-p)):'–';$('#o2').innerHTML=ok(a)?usd(a*p):'–';$('#o3').innerHTML=ok(b)?usd(Math.ceil(b/(1-p)*100-1e-9)/100):'–';}
 const svN=()=>{const n=Object.keys(st.saved).length+Object.keys(st.fav).length+Object.keys(st.notes).length;return n?num(n,'عنصر واحد','عنصران','عناصر','عنصرًا'):'نقاط ودروس وملاحظات بتحفظها إنت';};
-const qRow=k=>{const q=D.Q[k],b=st.quiz[q.k];return`<a class="r${b&&b[0]===b[1]?' dn1':''}" href="#${k}"><span class="st1 q">${b&&b[0]===b[1]?ic('check',17,3):ic('list-checks',17)}</span><div><b>${q.t}</b><small>${nQ(q.q.length)}</small></div>${b?`<span class="tg">${b[0]} من ${b[1]}</span>`:ic('chevron-left',20)}</a>`;};
+const qRow=k=>{const q=D.Q[k],b=st.quiz[q.k];return`<a class="r${b&&b[0]===b[1]?' dn1':''}" href="#${k}"><span class="st1 q">${b&&b[0]===b[1]?ic('check',17):ic('list-checks',17)}</span><div><b>${q.t}</b><small>${nQ(q.q.length)}</small></div>${b?`<span class="tg">${b[0]} من ${b[1]}</span>`:ic('chevron-left',20)}</a>`;};
 const aRow=a=>{const o=D.A[a];return row('a-'+a,`<span class="sq">${ic('bot')}</span>`,o.t,o.d);};
 const rRow=r=>{const o=D.R[r];return`<a class="r" href="#${r}"><span class="sq" style="${o.k==='no'?'background:var(--nob);color:var(--no)':''}">${ic(o.ki||'info')}</span><div><b>${o.t}</b><small>${o.kt}</small></div>${ic('chevron-left',20)}</a>`;};
 function gloss(q){const f=fold(q).t,by={};for(const k in D.G){const g=D.G[k];if(f&&!fold(g.t+' '+g.d).t.includes(f))continue;const c=k.split(':')[0];(by[c]=by[c]||[]).push(g);}
@@ -164,7 +165,7 @@ function course(c,r){
   if(tab==='info')h=`${o.facts?`<h2 class="t">بسرعة</h2><div class="fc">${o.facts.map(f=>`<div><small>${ic(f[0],17)}${f[1]}</small><b>${ux(f[2])}</b></div>`).join('')}</div><p class="nl">${o.chk}</p>`:''}${o.gl.length?`<h2 class="t">مصطلحات بتلزمك</h2><div class="ls">${o.gl.map(k=>`<div class="r"><div><b dir="auto" style="text-align:right">${D.G[k].t}</b><small style="font-size:15px;line-height:1.8">${D.G[k].d}</small></div></div>`).join('')}</div>`:''}${o.lk.length?`<h2 class="t">روابط رسمية</h2><div class="ls">${o.lk.map(l=>`<a class="r" href="${l[0]}" target="_blank" rel="noopener"><div>${ux(l[1])}</div>${ic('external-link',19)}</a>`).join('')}</div>`:''}`;
   else if(tab==='rules')h=`<div class="ls" style="margin-top:18px">${R.map(rRow).join('')}</div>`;
   else if(tab==='ai')h=`<div class="ls" style="margin-top:18px">${o.as.map(aRow).join('')}</div>`;
-  else h=o.m.map(m=>{const l=m.i.filter(i=>i[0]==='l'),d=l.filter(isD).length;let k=0;return`<h2 class="t" id="m-${m.id}"><span>${m.n}</span><small>${d?`${d} من ${l.length}`:m.s||nL(l.length)}</small></h2>${o.feat&&o.feat[0]===m.id?`<p class="nl" style="margin:0 0 10px"><b style="color:var(--ink)">${o.feat[1]}</b><br>${o.feat[2]}</p>`:''}<div class="ls">${m.i.map(i=>i[0]==='q'?qRow(i):(k++,`<a class="r${isD(i)?' dn1':i===nx?' now':''}" href="#${i}"><span class="st1">${isD(i)?ic('check',17,3):k}</span><div><b>${D.L[i].t}</b><small>${D.L[i].tm}</small></div>${st.fav[i]?ic('bookmark',18):''}${ic('chevron-left',20)}</a>`)).join('')}</div>`;}).join('')+LEG();
+  else h=o.m.map(m=>{const l=m.i.filter(i=>i[0]==='l'),d=l.filter(isD).length;let k=0;return`<h2 class="t" id="m-${m.id}"><span>${m.n}</span><small>${d?`${d} من ${l.length}`:m.s||nL(l.length)}</small></h2>${o.feat&&o.feat[0]===m.id?`<p class="nl" style="margin:0 0 10px"><b style="color:var(--ink)">${o.feat[1]}</b><br>${o.feat[2]}</p>`:''}<div class="ls">${m.i.map(i=>i[0]==='q'?qRow(i):(k++,`<a class="r${isD(i)?' dn1':i===nx?' now':''}" href="#${i}"><span class="st1">${isD(i)?ic('check',17):k}</span><div><b>${D.L[i].t}</b><small>${D.L[i].tm}</small></div>${st.fav[i]?ic('bookmark',18):''}${ic('chevron-left',20)}</a>`)).join('')}</div>`;}).join('')+LEG();
   page.innerHTML=`<div class="ch1"><div class="w"><div class="k">${badge(c,'x')}<div><h2><bdi>${o.n}</bdi></h2><p>${ux(o.d)}</p></div></div><div class="mt1"><span>${ic('book-open',18)}${nL(t)}</span><span>${ic('clock',18)}${dur(mins(CL[c]))}</span>${nq?`<span>${ic('list-checks',18)}${num(nq,'اختبار واحد','اختباران','اختبارات','اختبارًا')}</span>`:''}</div>${pg(n,t)}<div class="pp1"><span>خلصت ${n} من ${nL(t).replace(/^درس واحد$/,'درس')}</span></div><div class="bs"><a class="bt" href="#${nx||CL[c][0]}">${ic(n===t?'rotate-ccw':'play',19)}${!n?'ابدأ الدروس':n===t?'راجع الدروس':'كمّل الدروس'}</a>${w?`<a class="bt s" href="#w-${c}">${ic('list-checks',20)}خطوات البداية${wd?` · ${wd} من ${w.s.length}`:''}</a>`:''}</div></div></div>
   ${tabs.length>1?`<div class="tb"><div class="w" role="tablist">${tabs.map(x=>`<button role="tab" data-tab="p-${c}${x[0]?'.'+x[0]:''}" aria-selected="${x[0]===tab}">${x[1]}</button>`).join('')}</div></div>`:''}<div class="w">${h}</div>`;
   if(r[0]==='m'&&$('#m-'+r[1]))scrollTo(0,$('#m-'+r[1]).getBoundingClientRect().top+scrollY-120);
@@ -176,14 +177,14 @@ const PT='ol.steps>li,.pt';
 function lesson(k,at){
   const L=D.L[k],c=L.c,m=MOD[k],ls=m.i.filter(i=>i[0]==='l'),all=D.C[c].m.flatMap(x=>x.i),p=all.indexOf(k),prev=all[p-1],next=all[p+1];
   st.last=k;save();full();
-  top(D.C[c].n,m.id==='all'?'':m.n,`<button class="ib" data-fav="${k}" aria-pressed="${!!st.fav[k]}" aria-label="احفظ الدرس">${ic('bookmark',22)}</button><button class="ib" data-aa aria-label="حجم الخط والمظهر">${ic('a-large-small',25)}</button>`);
+  top(D.C[c].n,m.id==='all'?'':m.n,`<button class="ib" data-fav="${k}" aria-pressed="${!!st.fav[k]}" aria-label="احفظ الدرس">${ic('bookmark',22)}</button><button class="ib" data-aa aria-label="حجم الخط والمظهر">${ic('a-large-small',24)}</button>`);
   bar.insertAdjacentHTML('beforeend','<div class="pr" style="display:block;min-height:0;padding:0;max-width:none"><i></i></div>');
   page.innerHTML=`<article class="w"><div class="lh"><div class="m1"><span>درس ${ls.indexOf(k)+1} من ${ls.length}</span><span>${ic('clock',16)}${L.tm}</span></div><h2>${L.t}</h2><p><span>${ux(L.g)}</span></p></div>
   ${st.cfg.tip?'':`<div class="ht1"><span>اضغط على أي نقطة عشان تحفظها أو تنسخها.</span><button class="ib" data-tip aria-label="إخفاء">${ic('x',18)}</button></div>`}<div class="bd1">${ux(L.h)}</div>
   ${L.src?`<details class="sr1"><summary>${ic('book-open-check',20)}المصادر${ic('chevron-down',20)}</summary>${ux(L.src)}</details>`:''}
   <label class="lb" for="nt">${ic('pen-line',19)}ملاحظتي</label><textarea class="no1" id="nt" data-note="${k}" placeholder="اكتب اللي بدّك تتذكره من هالدرس">${esc(st.notes[k]||'')}</textarea></article>`;
   fix(page);marks(k);
-  ft.hidden=false;ft.innerHTML=`<div class="w">${prev?`<a class="bt s sm" href="#${prev}" aria-label="السابق">${ic('arrow-right',22)}</a>`:''}${isD(k)?`<button class="bt s sm" data-undo="${k}" aria-label="ألغِ علامة خلصت">${ic('check',22,2.8)}</button>`:''}<button class="bt" data-next="${k}" data-to="${next||''}">${isD(k)?'':ic('check',20,2.8)}${isD(k)?(next?(next[0]==='q'?'الاختبار':'الدرس التالي'):'رجوع للدورة'):next?(next[0]==='q'?'خلصت، على الاختبار':'خلصت، الدرس التالي'):'خلصت الدورة'}</button></div>`;
+  ft.hidden=false;ft.innerHTML=`<div class="w">${prev?`<a class="bt s sm" href="#${prev}" aria-label="السابق">${ic('arrow-right',22)}</a>`:''}${isD(k)?`<button class="bt s sm" data-undo="${k}" aria-label="ألغِ علامة خلصت">${ic('check',22)}</button>`:''}<button class="bt" data-next="${k}" data-to="${next||''}">${isD(k)?'':ic('check',20)}${isD(k)?(next?(next[0]==='q'?'الاختبار':'الدرس التالي'):'رجوع للدورة'):next?(next[0]==='q'?'خلصت، على الاختبار':'خلصت، الدرس التالي'):'خلصت الدورة'}</button></div>`;
   if(at>=0)flash(at);prog();
 }
 function fix(r){ // links inside lesson text use the old attributes
@@ -202,7 +203,7 @@ function finish(k,to){
 function rule(k,at){const R=D.R[k];top('قواعد '+D.C[R.c].n);full();page.innerHTML=`<article class="w"><div class="lh"><h2>${R.t}</h2></div><div class="bd1"><div class="rkb ${R.k}">${ic(R.ki,20)}${R.kt}</div>${ux(R.h)}</div>${R.src?`<details class="sr1" open><summary>${ic('book-open-check',20)}المصادر${ic('chevron-down',20)}</summary>${ux(R.src)}</details>`:''}<a class="bt s" style="margin-top:18px" href="#p-${R.c}.rules">كل القواعد</a></article>`;fix(page);marks(k);if(at>=0)flash(at);}
 function wizard(c){
   const w=D.W[c],s=st.wiz[c]||{},n=w.s.filter((x,i)=>s[i]).length;top(D.C[c].n,'خطوات البداية');full();
-  set(`<div class="lh"><h2>بدّي أبدأ على <bdi>${D.C[c].n}</bdi></h2></div><p>${w.p}</p><div style="margin:16px 0 6px">${pg(n,w.s.length)}</div><p class="nl" style="margin-top:0">${n} من ${w.s.length} خطوات</p><div class="ls">${w.s.map((x,i)=>`<div class="z1${s[i]?' on':''}"><button data-wz="${c}:${i}" aria-pressed="${!!s[i]}" aria-label="علّم الخطوة"><i>${ic('check',18,3)}</i></button><div><p>${ux(x[0])}</p>${ux(x[1])}</div></div>`).join('')}</div>`);fix(page);
+  set(`<div class="lh"><h2>بدّي أبدأ على <bdi>${D.C[c].n}</bdi></h2></div><p>${w.p}</p><div style="margin:16px 0 6px">${pg(n,w.s.length)}</div><p class="nl" style="margin-top:0">${n} من ${w.s.length} خطوات</p><div class="ls">${w.s.map((x,i)=>`<div class="z1${s[i]?' on':''}"><button data-wz="${c}:${i}" aria-pressed="${!!s[i]}" aria-label="علّم الخطوة"><i>${ic('check',18)}</i></button><div><p>${ux(x[0])}</p>${ux(x[1])}</div></div>`).join('')}</div>`);fix(page);
 }
 
 /* ---------- questions: review comes back after 1, 3, 7, 16, 35 days */
@@ -223,12 +224,12 @@ function ask(){
   const r=S.l[S.i];
   if(S.k==='cards'){const g=D.G[r];set(`<div class="qs"><p class="c1">بطاقة ${S.i+1} من ${S.n} · <bdi>${D.C[r.split(':')[0]].n}</bdi></p><button class="fc1" data-flip><span><b dir="auto">${g.t}</b><small>بتعرف شو يعني؟ اضغط لتشوف الشرح</small></span></button></div>`);return;}
   const[k,i]=r.split(':'),q=D.Q[k].q[i];
-  set(`<div class="qs"><p class="c1">سؤال ${S.i+1} من ${S.n}${S.k==='rev'?` · <bdi>${D.C[D.Q[k].c].n}</bdi>`:''}</p><p class="q1">${ux(q[0])}</p>${mix(q[1].length).map(j=>`<button class="op" data-o="${j}"><i>${ic('check',16,3)}</i><span>${ux(q[1][j])}</span></button>`).join('')}<div id="wy" aria-live="polite"></div></div>`);
+  set(`<div class="qs"><p class="c1">سؤال ${S.i+1} من ${S.n}${S.k==='rev'?` · <bdi>${D.C[D.Q[k].c].n}</bdi>`:''}</p><p class="q1">${ux(q[0])}</p>${mix(q[1].length).map(j=>`<button class="op" data-o="${j}"><i>${ic('check',16)}</i><span>${ux(q[1][j])}</span></button>`).join('')}<div id="wy" aria-live="polite"></div></div>`);
 }
 const nextBtn=t=>{ft.hidden=false;ft.innerHTML=`<div class="w"><button class="bt" data-nq>${t}</button></div>`;};
 function pick(b){
   const r=S.l[S.i],[k,i]=r.split(':'),q=D.Q[k].q[i],ok=b.dataset.o==='0';if(b.disabled)return;
-  $$('.op').forEach(o=>{o.disabled=true;if(o.dataset.o==='0')o.classList.add('y');else if(o===b){o.classList.add('n');$('i',o).innerHTML=ic('x',16,3);}else o.classList.add('z');});
+  $$('.op').forEach(o=>{o.disabled=true;if(o.dataset.o==='0')o.classList.add('y');else if(o===b){o.classList.add('n');$('i',o).innerHTML=ic('x',16);}else o.classList.add('z');});
   if(ok)S.ok++;else S.bad.push(r);grade(r,ok);log('q');save();
   $('#wy').innerHTML=`<div class="wy ${ok?'y':'n'}"><b>${ok?'صح.':'الجواب الصح محدد بالأخضر.'}</b>${ux(q[2])}</div>`;nextBtn(S.i+1<S.n?'التالي':'شوف النتيجة');$('#wy').scrollIntoView({block:'nearest'});
 }
@@ -275,7 +276,7 @@ function shut(){if(!dlg.open)return;dlg.close();lock=1;history.back();}
 dlg.addEventListener('cancel',e=>{e.preventDefault();shut();});dlg.addEventListener('close',()=>{if(foc&&foc.isConnected)foc.focus({preventScroll:true});});
 let tt;function toast(m,b,f){const t=$('#ts');t.textContent=m;if(b){const x=document.createElement('button');x.textContent=b;x.onclick=()=>{t.classList.remove('on');f();};t.append(x);}t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),b?6000:2800);}
 function mark(b){
-  if(b.dataset.mk==='t')return sheet('من كلام المدرّبة',`<p>هاي المعلومة من كلام المدرّبة ${b.dataset.tn} بلقاءات التدريب، مش من صفحة المنصة.</p>`);
+  if(b.dataset.mk==='t')return sheet('من كلام المدرّبة',`<p>هاي المعلومة من كلام المدرّبة ${esc(b.dataset.tn)} بلقاءات التدريب، مش من صفحة المنصة.</p><p class="nl">برمجة وتطوير التطبيق: أشرف سهيل الكحلوت.</p>`);
   const s=(D.L[cur]||D.R[cur]||{}).src;sheet('من المصدر',s?`<p>هاي المعلومة من المصادر الرسمية أو الموثوقة لهالصفحة:</p><div class="sr1" style="margin:0">${ux(s)}</div>`:'<p>هاي المعلومة من الصفحات الرسمية للمنصة، وروابطها جوّا الدروس.</p>');
 }
 const text=e=>{const c=e.cloneNode(true);$$('.mm',c).forEach(x=>x.remove());return(c.matches('.pt')?$(':scope>span',c):c).textContent.replace(/\s+/g,' ').trim();};
@@ -295,7 +296,7 @@ function build(){IDX=[];const add=(k,h,w,t,top)=>IDX.push({k,h,w,t,f:fold(t),top
   for(const a in D.A)add('a','a-'+a,'مساعد · '+D.C[D.A[a].p].n,D.A[a].t+': '+D.A[a].d,1);
   for(const g in D.G)add('g','gloss','مصطلح · '+D.C[g.split(':')[0]].n,D.G[g].t+': '+D.G[g].d,1);}
 function results(){
-  if(!IDX)build();const q=fold(sq0.trim()).t,R=$('#res');if(q.length<2){R.innerHTML=`<div class="em">${ic('search',44,1.6)}<p>ابحث بالدروس والقواعد والمصطلحات.</p></div>`;return;}
+  if(!IDX)build();const q=fold(sq0.trim()).t,R=$('#res');if(q.length<2){R.innerHTML=`<div class="em">${ic('search',44)}<p>ابحث بالدروس والقواعد والمصطلحات.</p></div>`;return;}
   const hit=IDX.filter(r=>(!ff||r.k===ff)&&r.f.t.includes(q)).sort((a,b)=>(b.top||0)-(a.top||0));
   R.innerHTML=hit.length?`<p class="nl">${num(hit.length,'نتيجة واحدة','نتيجتان','نتائج','نتيجة')}</p><div class="ls">${hit.slice(0,80).map(r=>{let i=r.f.t.indexOf(q),h='',l=0;while(i>=0){const a=r.f.m[i],e=i+q.length,b=e<r.f.m.length?r.f.m[e]:r.t.length;h+=esc(r.t.slice(l,a))+'<mark>'+esc(r.t.slice(a,b))+'</mark>';l=b;i=r.f.t.indexOf(q,e);}h+=esc(r.t.slice(l));return`<a class="r" href="#${r.h}"><div><small>${esc(r.w)}</small><b dir="auto" style="text-align:right;${r.top?'':'font-weight:400;'}line-height:1.7">${h}</b></div></a>`;}).join('')}</div>`:'<p class="em">ما لقيت نتائج. جرّب كلمة أقصر.</p>';
 }
