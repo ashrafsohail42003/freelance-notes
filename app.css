@@ -58,7 +58,7 @@ tr:last-child>*{border-bottom:0}
 .pics figcaption{display:flex;font-size:14px;line-height:1.55;padding:7px 2px 2px}
 .pics figcaption b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--no);color:var(--on);display:flex;align-items:center;justify-content:center;margin:1px 0 0 7px}
 .pics .y figcaption b{background:var(--ok)}
-.pics figcaption .i{width:12px;height:12px;display:block}
+.pics figcaption .i{width:14px;height:14px;display:block}
 .src{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
 .src h3{font-size:15.5px;margin-bottom:5px}
 .src a{display:flex;align-items:center;min-height:48px;color:var(--blue);font-size:15px;line-height:1.5;border-bottom:1px solid var(--line)}
@@ -177,7 +177,7 @@ tr:last-child>*{border-bottom:0}
 .ic.rk.no{background:var(--nob);color:var(--no)}
 .ic.rk.info{background:var(--sky2);color:var(--blue)}
 .mm{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;vertical-align:middle;margin:0 5px 2px 0;cursor:pointer;flex:none}
-.mm .i{width:12px;height:12px}
+.mm .i{width:14px;height:14px}
 .mm.s{background:var(--sky2);color:var(--blue)}
 .mm.t{background:var(--amb);color:var(--am)}
 .mm+.mm{margin-right:3px}
@@ -209,7 +209,7 @@ body{font:400 16px/1.75 Plex,'Segoe UI',Tahoma,sans-serif;color:var(--ink);backg
 button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;text-align:start}
 a{color:inherit;text-decoration:none}i{font-style:normal}[hidden]{display:none!important}ul,ol{list-style:none}
 strong,b,h1,h2,h3,th{font-weight:600}
-.i{display:inline-block;vertical-align:middle;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.i{display:inline-block;vertical-align:middle;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}main:focus{outline:0}
 .w{max-width:760px;margin:0 auto;padding:0 16px}
 main{padding-bottom:calc(96px + env(safe-area-inset-bottom));min-height:100vh}
@@ -418,3 +418,4 @@ input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,v
  html{scroll-behavior:auto}
  #nav a,.bt,.ib{transition:none}
 }
+@media(hover:hover){.ib:hover,.sp button:hover,.z1>button:hover{background:var(--sky2)}}
